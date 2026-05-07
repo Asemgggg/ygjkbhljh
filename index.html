@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Біріккен платформа | 4 интерактивті курс</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       PLATFORM (GLOBAL) UI
+       ===================================================== */
+    :root {
+      --platform-bg: #05070a;
+      --platform-card: rgba(17, 25, 40, 0.65);
+      --platform-border: rgba(255,255,255,.12);
+      --platform-text: #e2e8f0;
+      --platform-muted: #94a3b8;
+      --platform-accent: #38bdf8;
+      --platform-accent2: #a855f7;
+      --platform-success: #10b981;
+      --platform-error: #f43f5e;
+      --nav-h: 64px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Syne', system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--platform-text);
+      background:
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.10) 0px, transparent 55%),
+        radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.10) 0px, transparent 55%),
+        var(--platform-bg);
+      overflow-x: hidden;
+    }
+
+    .platform {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(2, 6, 23, 0.55);
+      border-bottom: 1px solid var(--platform-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: .2px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--platform-accent), var(--platform-accent2));
+      box-shadow: 0 10px 30px rgba(56,189,248,.15);
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      border: 1px solid var(--platform-border);
+      background: rgba(255,255,255,.04);
+      color: var(--platform-text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: .2s;
+      user-select: none;
+    }
+    .nav-link:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56,189,248,.35);
+      box-shadow: 0 10px 20px rgba(0,0,0,.20);
+    }
+    .nav-link.active {
+      border-color: rgba(56,189,248,.55);
+      background: rgba(56,189,248,.10);
+      color: #fff;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 16px 30px;
+    }
+
+    /* HOME */
+    .platform-home { display: none; animation: platformFade .35s ease-out; }
+    .platform-home.active { display: block; }
+
+    @keyframes platformFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home-hero {
+      background: var(--platform-card);
+      border: 1px solid var(--platform-border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 45px rgba(0,0,0,.25);
+    }
+
+    .home-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 3.8vw, 3rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--platform-accent), var(--platform-accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .home-sub {
+      margin: 0 0 18px;
+      color: var(--platform-muted);
+      line-height: 1.65;
+      font-size: 1.05rem;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    @media (max-width: 820px) {
+      .home-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 6px; }
+      .nav-link { font-size: 0.78rem; padding: 7px 10px; }
+    }
+
+    .home-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--platform-border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: .2s;
+    }
+    .home-card:hover {
+      border-color: rgba(56,189,248,.3);
+      background: rgba(56,189,248,.04);
+      transform: translateY(-2px);
+    }
+    .home-card h3 { margin: 0; font-size: 1.05rem; }
+    .home-card p { margin: 0; color: var(--platform-muted); line-height: 1.65; font-size: 0.95rem; }
+
+    .home-action {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .platform-btn {
+      background: linear-gradient(135deg, var(--platform-accent), var(--platform-accent2));
+      color: #0b1220;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      transition: .2s;
+      font-size: 0.9rem;
+    }
+    .platform-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(0,0,0,.25); }
+
+    /* COURSES base container */
+    .course { display: none; animation: platformFade .35s ease-out; }
+    .course.active { display: block; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* =====================================================
+       COURSE 1: SENSES
+       ===================================================== */
+    .course-senses {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --error: #ef4444;
+      color: var(--text);
+    }
+
+    .course-senses .course-stage {
+      background-color: var(--bg);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 24px;
+      padding: 12px;
+    }
+
+    .course-senses .screen {
+      display: none;
+      min-height: calc(100vh - var(--nav-h) - 42px);
+      padding: 40px 20px;
+      box-sizing: border-box;
+      max-width: 900px;
+      margin: 0 auto;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .course-senses .screen.active { display: flex; flex-direction: column; justify-content: flex-start; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .course-senses .hero-title { font-size: 3rem; color: var(--accent); text-align: center; margin-bottom: 10px; margin-top: 20px; }
+    .course-senses .author-name { font-size: 1.2rem; color: var(--muted); text-align: center; margin-bottom: 40px; }
+
+    .course-senses .btn {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 14px 38px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      align-self: center;
+      font-family: 'Syne', sans-serif;
+    }
+    .course-senses .btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+    .course-senses .nav-btns { display: flex; justify-content: space-between; margin-top: 40px; width: 100%; gap: 10px; }
+    .course-senses .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+
+    .course-senses h2 { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-top: 30px; }
+    .course-senses .content-box { background: var(--card); padding: 25px; border-radius: 15px; margin: 20px 0; line-height: 1.6; }
+    .course-senses .task-box { border-left: 5px solid var(--success); background: #16653422; padding: 20px; margin-top: 20px; border-radius: 0 15px 15px 0; }
+
+    .course-senses table { width: 100%; border-collapse: collapse; margin: 20px 0; background: rgba(255,255,255,0.05); }
+    .course-senses th, .course-senses td { border: 1px solid #334155; padding: 12px; text-align: left; }
+    .course-senses th { background: var(--accent); color: var(--bg); }
+
+    .course-senses #senses-game-target { width: 120px; height: 120px; border-radius: 50%; margin: 25px auto; display: none; cursor: pointer; transition: 0.2s; }
+    .course-senses .target-waiting { background: var(--error); box-shadow: 0 0 20px var(--error); display: block !important; }
+    .course-senses .target-ready { background: var(--success); box-shadow: 0 0 35px var(--success); display: block !important; transform: scale(1.1); }
+
+    .course-senses .stat-badge { display: inline-block; padding: 8px 15px; background: #0f172a; border-radius: 20px; color: var(--accent); margin: 5px; border: 1px solid #334155; }
+
+    .course-senses .dd-zone { background: #334155; padding: 15px; border-radius: 10px; min-height: 80px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--accent); flex: 1; text-align: center; }
+    .course-senses .draggable { background: var(--accent); color: var(--bg); padding: 10px; margin: 5px; border-radius: 5px; cursor: move; font-weight: bold; }
+
+    .course-senses .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .course-senses .lab-grid { grid-template-columns: 1fr; } }
+
+    /* =====================================================
+       COURSE 2: FILES
+       ===================================================== */
+    .course-files {
+      --bg: #0a0f1e;
+      --card: #161f33;
+      --accent: #60a5fa;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --error: #ef4444;
+      --folder: #fbbf24;
+      --file: #f8fafc;
+      color: var(--text);
+    }
+
+    .course-files .course-stage {
+      background-color: var(--bg);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 24px;
+      padding: 12px;
+    }
+
+    .course-files .screen {
+      display: none;
+      min-height: calc(100vh - var(--nav-h) - 42px);
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      animation: slideUp 0.4s ease-out;
+    }
+
+    .course-files .screen.active { display: flex; flex-direction: column; }
+
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .course-files h2 { color: var(--accent); border-left: 5px solid var(--accent); padding-left: 15px; margin-bottom: 25px; }
+    .course-files .content-box { background: var(--card); padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); margin-bottom: 25px; }
+
+    .course-files .btn {
+      background: var(--accent); color: #000; border: none; padding: 14px 34px;
+      font-size: 1rem; font-weight: 700; border-radius: 12px; cursor: pointer;
+      transition: 0.3s; align-self: center; font-family: 'Syne', sans-serif;
+    }
+    .course-files .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(96, 165, 250, 0.4); }
+    .course-files .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+
+    .course-files .sorting-area { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .course-files .drop-zone {
+      background: rgba(255,255,255,0.05); border: 2px dashed var(--muted);
+      border-radius: 15px; padding: 20px; min-height: 150px; text-align: center;
+    }
+    .course-files .drop-zone.hover { border-color: var(--accent); background: rgba(96, 165, 250, 0.1); }
+
+    .course-files .file-item {
+      background: var(--file); color: #000; padding: 10px 15px; border-radius: 8px;
+      margin: 8px; cursor: grab; display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 600; font-size: 0.9rem;
+    }
+
+    .course-files table { width: 100%; border-collapse: collapse; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+    .course-files th, .course-files td { padding: 15px; text-align: left; border-bottom: 1px solid #2d3a54; }
+    .course-files th { background: rgba(96, 165, 250, 0.1); color: var(--accent); }
+
+    .course-files .nav-btns { display: flex; justify-content: space-between; margin-top: auto; padding-top: 30px; }
+    .course-files .icon-box { font-size: 2rem; margin-bottom: 10px; }
+
+    .course-files .task-box {
+      border-left: 5px solid var(--success);
+      background: rgba(16,185,129,0.10);
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 0 16px 16px 0;
+    }
+
+    /* =====================================================
+       COURSE 3: OS
+       ===================================================== */
+    .course-os {
+      --bg: #020617;
+      --card: #0f172a;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #64748b;
+      --success: #10b981;
+      --error: #f43f5e;
+      --system-blue: #2563eb;
+      color: var(--text);
+    }
+
+    .course-os .course-stage {
+      background-color: var(--bg);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 24px;
+      padding: 12px;
+    }
+
+    .course-os .screen {
+      display: none;
+      min-height: calc(100vh - var(--nav-h) - 42px);
+      padding: 40px 20px;
+      box-sizing: border-box;
+      max-width: 1000px;
+      margin: 0 auto;
+      animation: fadeInOS 0.6s ease-out;
+    }
+
+    .course-os .screen.active { display: flex; flex-direction: column; justify-content: flex-start; }
+
+    @keyframes fadeInOS { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+    .course-os .hero-section { text-align: center; margin-top: 10vh; }
+    .course-os .hero-title { font-size: 3.5rem; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+
+    .course-os .btn {
+      background: var(--system-blue);
+      color: white;
+      border: none;
+      padding: 15px 42px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+      font-family: 'Syne', sans-serif;
+    }
+    .course-os .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5); }
+    .course-os .nav-btns { display: flex; justify-content: space-between; margin-top: 40px; width: 100%; gap: 15px; }
+    .course-os .btn-outline { background: transparent; border: 2px solid var(--muted); color: var(--text); }
+
+    .course-os h2 { color: var(--accent); border-left: 4px solid var(--accent); padding-left: 15px; }
+    .course-os .content-box { background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid #1e293b; margin: 20px 0; line-height: 1.8; }
+    .course-os .concept-card { background: #1e293b; padding: 15px; border-radius: 12px; border-top: 3px solid var(--accent); }
+
+    .course-os .sim-area { background: #000; border-radius: 15px; padding: 20px; position: relative; overflow: hidden; }
+    .course-os .os-layer { padding: 10px; margin: 5px; border-radius: 8px; text-align: center; font-weight: bold; cursor: move; }
+
+    .course-os .process-bar { height: 40px; background: #334155; border-radius: 20px; position: relative; margin: 10px 0; overflow: hidden; }
+    .course-os .process-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.1s linear; }
+
+    .course-os table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; }
+    .course-os th, .course-os td { border: 1px solid #1e293b; padding: 15px; text-align: left; }
+    .course-os th { background: rgba(56, 189, 248, 0.1); color: var(--accent); }
+
+    .course-os .task-box {
+      border-left: 5px solid var(--success);
+      background: rgba(16,185,129,0.10);
+      padding: 18px;
+      border-radius: 0 16px 16px 0;
+      margin-top: 18px;
+    }
+
+    /* =====================================================
+       COURSE 4: SOFTWARE WORLD
+       ===================================================== */
+    .course-software {
+      --primary: #6366f1;
+      --secondary: #a855f7;
+      --bg: #05070a;
+      --card-bg: rgba(17, 25, 40, 0.75);
+      --text: #ffffff;
+      --text-dim: #94a3b8;
+      --success: #10b981;
+      --error: #f43f5e;
+      --glass-border: rgba(255, 255, 255, 0.125);
+      color: var(--text);
+    }
+
+    .course-software .course-stage {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 24px;
+      padding: 12px;
+    }
+
+    .course-software .screen {
+      display: none;
+      min-height: calc(100vh - var(--nav-h) - 42px);
+      padding: 60px 20px;
+      box-sizing: border-box;
+      max-width: 1000px;
+      margin: 0 auto;
+      animation: fadeInScaleSW 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .course-software .screen.active { display: flex; flex-direction: column; }
+
+    @keyframes fadeInScaleSW { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    .course-software .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 35px;
+      margin: 25px 0;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .course-software .hero-title {
+      font-size: 4rem;
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(to right, #6366f1, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    .course-software .btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.5);
+      font-family: 'Syne', sans-serif;
+    }
+    .course-software .btn:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.6); }
+
+    .course-software .software-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .course-software .sw-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+    .course-software .sw-card:hover { background: rgba(255,255,255,0.08); border-color: var(--primary); }
+
+    .course-software .drop-zone {
+      background: rgba(0,0,0,0.2);
+      border: 2px dashed var(--primary);
+      border-radius: 20px;
+      min-height: 150px;
+      padding: 20px;
+      margin: 15px 0;
+      transition: 0.3s;
+    }
+
+    .course-software .draggable {
+      background: var(--primary);
+      color: white;
+      padding: 12px 20px;
+      margin: 8px;
+      border-radius: 12px;
+      cursor: grab;
+      display: inline-block;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .course-software .nav-btns { display: flex; justify-content: space-between; margin-top: auto; padding-top: 40px; }
+    .course-software .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+
+    .course-software table { width: 100%; border-collapse: collapse; margin: 20px 0; border-radius: 15px; overflow: hidden; }
+    .course-software th, .course-software td { padding: 18px; border: 1px solid var(--glass-border); text-align: left; }
+    .course-software th { background: var(--primary); color: white; }
+  </style>
+</head>
+
+<body>
+  <div class="platform">
+    <header class="navbar">
+      <div class="brand" title="Біріккен платформа">
+        <div class="brand-badge">⚡</div>
+        <div>
+          Платформа
+          <div style="font-size:.8rem; font-weight:600; color: var(--platform-muted);"> интерактивті курс</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Басты меню">
+        <button class="nav-link active" id="nav-home" onclick="Platform.openHome()">Басты бет</button>
+        <button class="nav-link" id="nav-senses" onclick="Platform.openCourse('senses')">Сезім мүшелері</button>
+        <button class="nav-link" id="nav-files" onclick="Platform.openCourse('files')">Файлдар &amp; Қапшықтар</button>
+        <button class="nav-link" id="nav-os" onclick="Platform.openCourse('os')">Операциялық жүйе</button>
+        <button class="nav-link" id="nav-software" onclick="Platform.openCourse('software')">Software World</button>
+      </nav>
+    </header>
+
+    <main class="wrap">
+
+      <!-- HOME -->
+      <section class="platform-home active" id="platform-home">
+        <div class="home-hero">
+          <h1 class="home-title">5-інші сыныпқа арналған интерактивті курс</h1>
+          <p class="home-sub"></p>
+
+          <div class="home-grid">
+            <div class="home-card">
+              <h3>👁️ Сезім мүшелері арқылы ақпарат</h3>
+              <p>Кіріспе + сәйкестендіру drag&amp;drop + реакция жылдамдығы зертханасы.</p>
+              <div class="home-action">
+                <button class="platform-btn" onclick="Platform.openCourse('senses')">Ашу</button>
+              </div>
+            </div>
+
+            <div class="home-card">
+              <h3>🗂️ Файлдар және қапшықтар</h3>
+              <p>Кеңейтім тапсырмасы, сұрыптау ойыны, жол түсінігі, қауіпсіздік ережелері.</p>
+              <div class="home-action">
+                <button class="platform-btn" onclick="Platform.openCourse('files')">Ашу</button>
+              </div>
+            </div>
+
+            <div class="home-card">
+              <h3>💻 Операциялық жүйе</h3>
+              <p>ОЖ анықтамасы, құрылым қабаттары drag&amp;drop, CPU симулятор, қорытынды тест.</p>
+              <div class="home-action">
+                <button class="platform-btn" onclick="Platform.openCourse('os')">Ашу</button>
+              </div>
+            </div>
+
+            <div class="home-card">
+              <h3>🚀 Software World</h3>
+              <p>Жүйелік/қолданбалы/аспаптық ПҚ, сұрыптау зертханасы.</p>
+              <div class="home-action">
+                <button class="platform-btn" onclick="Platform.openCourse('software')">Ашу</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           COURSE 1: SENSES
+           ================================================ -->
+      <section class="course course-senses" id="course-senses" aria-label="Сезім мүшелері арқылы ақпарат">
+        <div class="course-stage">
+
+          <div id="senses-screen0" class="screen active">
+            <h1 class="hero-title">Сезім мүшелері арқылы ақпаратты қабылдау</h1>
+            <p class="author-name">Автор: Ануарбек Әсем</p>
+            <button class="btn" onclick="Platform.showScreen('senses', 1)">Курсты бастау</button>
+          </div>
+
+          <div id="senses-screen1" class="screen">
+            <h2>📅 Курс жоспары: "Ақпаратты қалай қабылдаймыз?"</h2>
+            <div class="content-box">
+              <ol style="font-size: 1.1rem; gap: 10px; display: flex; flex-direction: column;">
+                <li><b>1-сабақ:</b> Біздің сенсорларымыз (Кіріспе)</li>
+                <li><b>2-сабақ:</b> Адам мен Компьютер</li>
+                <li><b>3-сабақ:</b> Ақпараттың кодталуы (Сигналдар жолы)</li>
+                <li><b>4-сабақ:</b> Ақпараттық кедергілер және Қауіпсіздік</li>
+                <li><b>5-сабақ:</b> Қорытынды бағалау (Project Work)</li>
+              </ol>
+            </div>
+            <button class="btn" onclick="Platform.showScreen('senses', 2)">1-сабаққа өту →</button>
+          </div>
+
+          <div id="senses-screen2" class="screen">
+            <h2>1-бет: Біздің сенсорларымыз (Кіріспе)</h2>
+            <div class="content-box">
+              <p><b>Ақпарат түсінігі:</b> Бізді қоршаған ортадан келетін және біз үшін мағынасы бар сигналдар жиынтығы.</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start;">
+                <div>
+                  <p><b>🔍 Негізгі 5 сезім мүшесі:</b></p>
+                  <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 8px;">👁️ <b>Көз:</b> Визуалды ақпарат (90%)</li>
+                    <li style="margin-bottom: 8px;">👂 <b>Құлақ:</b> Дыбыстық ақпарат</li>
+                    <li style="margin-bottom: 8px;">👃 <b>Мұрын:</b> Иіс сезу (Химиялық)</li>
+                    <li style="margin-bottom: 8px;">👅 <b>Тіл:</b> Дәм сезу (Химиялық)</li>
+                    <li style="margin-bottom: 8px;">✋ <b>Тері:</b> Жанасу, температура</li>
+                  </ul>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                  <div class="note" style="border-left: 4px solid var(--accent); padding: 10px 15px; background: rgba(56,189,248,0.1); border-radius: 0 10px 10px 0;">
+                    <p style="margin: 0;"><b>💡 Қызық факт:</b> Адам миы көру мүшесі арқылы келетін ақпаратты басқаларға қарағанда 60,000 есе жылдам өңдейді!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="task-box">
+              <h3>🧩 Интерактив: «Сәйкестікті тап»</h3>
+              <div class="dd-container" style="flex-direction: column;">
+                <div id="senses-items-pool" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                  <div class="draggable" draggable="true" id="senses-drag-eye">Жарық және Түс</div>
+                  <div class="draggable" draggable="true" id="senses-drag-ear">Музыка және Шу</div>
+                  <div class="draggable" draggable="true" id="senses-drag-nose">Жағымды иіс</div>
+                  <div class="draggable" draggable="true" id="senses-drag-tongue">Ащы және Тәтті</div>
+                  <div class="draggable" draggable="true" id="senses-drag-hand">Ыстық және Суық</div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                  <div class="dd-zone" ondragover="SensesCourse.allowDrop(event)" ondrop="SensesCourse.handleDrop(event, 'senses-drag-eye')" style="border: 2px dashed var(--accent);">
+                    <center>👁️ Көз</center>
+                  </div>
+                  <div class="dd-zone" ondragover="SensesCourse.allowDrop(event)" ondrop="SensesCourse.handleDrop(event, 'senses-drag-ear')" style="border: 2px dashed var(--accent);">
+                    <center>👂 Құлақ</center>
+                  </div>
+                  <div class="dd-zone" ondragover="SensesCourse.allowDrop(event)" ondrop="SensesCourse.handleDrop(event, 'senses-drag-nose')" style="border: 2px dashed var(--accent);">
+                    <center>👃 Мұрын</center>
+                  </div>
+                  <div class="dd-zone" ondragover="SensesCourse.allowDrop(event)" ondrop="SensesCourse.handleDrop(event, 'senses-drag-tongue')" style="border: 2px dashed var(--accent);">
+                    <center>👅 Тіл</center>
+                  </div>
+                  <div class="dd-zone" ondragover="SensesCourse.allowDrop(event)" ondrop="SensesCourse.handleDrop(event, 'senses-drag-hand')" style="border: 2px dashed var(--accent);">
+                    <center>✋ Тері</center>
+                  </div>
+                </div>
+              </div>
+              <div id="senses-dd-feedback" style="margin-top: 15px; font-weight: bold; text-align: center;"></div>
+            </div>
+
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('senses', 1)">← Жоспарға оралу</button>
+              <button class="btn" onclick="Platform.showScreen('senses', 3)">2-бетке өту →</button>
+            </div>
+          </div>
+
+          <div id="senses-screen3" class="screen">
+            <h2>2-бет: Адам мен Компьютер</h2>
+            <div class="content-box">
+              <p>Компьютер — адамның ақпараттық қабілеттерін қайталайтын "темір көмекші".</p>
+              <div style="display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap;">
+                <div style="flex: 1; background: rgba(56, 189, 248, 0.1); padding: 15px; border-radius: 10px; text-align: center; border: 1px solid var(--accent);">
+                  <h4 style="margin: 0;">1. Енгізу</h4><div style="font-size: 1.5rem;">👀 ➡ 📷</div>
+                </div>
+                <div style="flex: 1; background: rgba(34, 197, 94, 0.1); padding: 15px; border-radius: 10px; text-align: center; border: 1px solid var(--success);">
+                  <h4 style="margin: 0;">2. Өңдеу</h4><div style="font-size: 1.5rem;">🧠 ➡ ⚙️</div>
+                </div>
+                <div style="flex: 1; background: rgba(239, 68, 68, 0.1); padding: 15px; border-radius: 10px; text-align: center; border: 1px solid var(--error);">
+                  <h4 style="margin: 0;">3. Шығару</h4><div style="font-size: 1.5rem;">🗣️ ➡ 🖥️</div>
+                </div>
+              </div>
+              <table>
+                <tr><th>Қызметі</th><th>👤 Адам</th><th>💻 Компьютер</th></tr>
+                <tr><td>Көру</td><td>Көз</td><td>Веб-камера / Сканер</td></tr>
+                <tr><td>Дыбыс қабылдау</td><td>Құлақ</td><td>Микрофон</td></tr>
+                <tr><td>Ақпаратты өңдеу</td><td>Ми</td><td>Процессор</td></tr>
+                <tr><td>Ақпаратты сақтау</td><td>Есте сақтау</td><td>Қатты диск (HDD/SSD)</td></tr>
+              </table>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('senses', 2)">← Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('senses', 4)">3-бет →</button>
+            </div>
+          </div>
+
+          <div id="senses-screen4" class="screen">
+            <h2>3-бет: Ақпараттың кодталуы (Зертхана)</h2>
+            <div class="lab-grid">
+              <div class="content-box">
+                <h3>🧠 Биологиялық деңгей</h3>
+                <p><b>Рецепторлар:</b> Сыртқы сигналды жүйке импульсіне (электр сигналына) айналдыратын биологиялық датчиктер.</p>
+                <h3>💻 Техникалық деңгей</h3>
+                <p>Компьютер ақпаратты тек <b>0 мен 1</b> (екілік код) түрінде түсінеді. Бұл транзистордың "бар" немесе "жоқ" күйі.</p>
+              </div>
+
+              <div class="task-box" style="text-align: center;">
+                <h3>⚡ Реакция жылдамдығы</h3>
+                <p id="senses-lab-instr">Жасыл түс шыққанда тез басыңыз!</p>
+                <div id="senses-game-target"></div>
+                <div class="stat-badge">Уақыт: <span id="senses-cur-res">0</span> мс</div>
+                <div id="senses-lab-feedback" style="margin-top: 10px; font-weight: bold;"></div>
+                <button id="senses-lab-start-btn" class="btn" onclick="SensesCourse.LabGame.start()" style="margin-top: 15px;">Бастау</button>
+              </div>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('senses', 3)">← Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('senses', 5)">4-бетке →</button>
+            </div>
+          </div>
+
+          <div id="senses-screen5" class="screen">
+            <h2>4-бет: Ақпараттық кедергілер</h2>
+            <div class="content-box">
+              <p><b>Шу (Noise):</b> Ақпаратты қабылдауға немесе жеткізуге кедергі жасайтын факторлар.</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                <div style="background: rgba(239,68,68,0.1); padding: 15px; border-radius: 10px; border: 1px solid var(--error);">
+                  <b>Физикалық шу:</b> Радиодағы сықыр, телефондағы үзілістер, тұман.
+                </div>
+                <div style="background: rgba(56,189,248,0.1); padding: 15px; border-radius: 10px; border: 1px solid var(--accent);">
+                  <b>Семантикалық шу:</b> Тілді түсінбеу немесе терминдердің күрделілігі.
+                </div>
+              </div>
+              <p style="margin-top: 20px;"><b>Кейс:</b> Тұманда келе жатқан драйвер көру қабілеті шектелгенде, дыбыстық сигналдарға немесе радарға (сенсорларға) көбірек сүйенеді.</p>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('senses', 4)">← Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('senses', 6)">Қорытынды →</button>
+            </div>
+          </div>
+
+          <div id="senses-screen6" class="screen">
+            <h2>5-бет: Қорытынды бағалау</h2>
+            <div class="content-box">
+              <h3 style="color: var(--success);">🚀 Project Work</h3>
+              <p><b>Тапсырма:</b> «Болашақтың роботын құрастыр».</p>
+              <p>Егер сен адамға көмектесетін робот жасасаң, оған қоршаған ортаны сезу үшін қандай сенсорлар орнатар едің? (Мысалы: ультрадыбыстық арақашықтық сенсоры, жылу сенсоры т.б.)</p>
+            </div>
+            <div class="task-box">
+              <p>✅ Курс аяқталды! Сен ақпараттың қалай қабылданатынын және өңделетінін үйрендің.</p>
+            </div>
+            <button class="btn" onclick="Platform.showScreen('senses', 0)">Басты бетке оралу</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================
+           COURSE 2: FILES
+           ================================================ -->
+      <section class="course course-files" id="course-files" aria-label="Файлдар және қапшықтар">
+        <div class="course-stage">
+
+          <div id="files-screen0" class="screen active">
+            <div style="text-align: center; margin-top: 10vh;">
+              <div class="icon-box">🗂️</div>
+              <h1 style="font-size: 3rem; color: var(--accent); margin: 0;">Файлдар және қапшықтар</h1>
+              <p style="font-size: 1.2rem; color: var(--muted);">Сандық әлемдегі тәртіп негіздері</p>
+              <div class="content-box" style="margin-top: 40px; text-align: left;">
+                <p>🚀 <b>Бұл курста сен:</b></p>
+                <ul>
+                  <li>Файлдың не екенін және оның «аты-жөнін» білесің;</li>
+                  <li>Қапшықтар (бумалар) құруды үйренесің;</li>
+                  <li>Файлдық жүйенің лабиринтінде адаспауды меңгересің.</li>
+                </ul>
+              </div>
+              <button class="btn" onclick="Platform.showScreen('files', 1)">Бастау</button>
+            </div>
+          </div>
+
+          <div id="files-screen1" class="screen">
+            <h2>1-бет: Файл және оның аты</h2>
+            <div class="content-box">
+              <p><b>Файл</b> — бұл компьютердің сыртқы жадында сақталған, аты бар ақпараттар жиынтығы.</p>
+              <p>Файлдың аты екі бөліктен тұрады:</p>
+              <div style="background: #000; padding: 15px; border-radius: 10px; text-align: center; font-family: monospace; font-size: 1.2rem;">
+                <span style="color: var(--accent);">Mening_Suretim</span>.<span style="color: var(--folder);">jpg</span>
+              </div>
+              <ul style="margin-top: 20px;">
+                <li><b>Аты:</b> Пайдаланушы беретін атау.</li>
+                <li><b>Кеңейтімі:</b> Файлдың түрін (сурет, мәтін, видео) анықтайтын белгі.</li>
+              </ul>
+            </div>
+            <div class="task-box">
+              <h3>🔍 Тапсырма: Кеңейтімдерді таны</h3>
+              <p>Төмендегі файлдардың қайсысы <b>мәтіндік</b> файл екенін тап:</p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-outline" onclick="FilesCourse.checkAnswer(false, 'Бұл сурет!')">foto.png</button>
+                <button class="btn btn-outline" onclick="FilesCourse.checkAnswer(true, 'Дұрыс! .txt - мәтіндік формат')">referat.txt</button>
+                <button class="btn btn-outline" onclick="FilesCourse.checkAnswer(false, 'Бұл әуен!')">track.mp3</button>
+              </div>
+              <p id="files-feedback1" style="margin-top: 15px; font-weight: bold;"></p>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('files', 0)">Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('files', 2)">Келесі →</button>
+            </div>
+          </div>
+
+          <div id="files-screen2" class="screen">
+            <h2>2-бет: Қапшықтар (Бумалар)</h2>
+            <div class="content-box">
+              <p><b>Қапшық (Folder)</b> — бұл файлдарды топтастыруға арналған арнайы орын. Оны үйдегі киім шкафы немесе мектептегі сөре сияқты елестетуге болады.</p>
+              <p>Қапшықтың ішінде басқа да қапшықтар болуы мүмкін. Оны <b>ішкі қапшықтар</b> деп атаймыз.</p>
+              <table>
+                <tr><th>Әрекет</th><th>Мақсаты</th></tr>
+                <tr><td>Құру</td><td>Жаңа орын дайындау</td></tr>
+                <tr><td>Атын өзгерту</td><td>Мазмұнына сай ат беру</td></tr>
+                <tr><td>Жою</td><td>Керек емес деректен құтылу</td></tr>
+              </table>
+            </div>
+            <div class="task-box">
+              <h3>🎮 Ойын: Сұрыптаушы</h3>
+              <p>Файлдарды тиісті қапшықтарға сүйреп апар:</p>
+              <div id="files-files-pool" style="min-height: 50px; border: 1px solid #444; padding: 10px; border-radius: 10px; margin-bottom: 20px;">
+                <div class="file-item" draggable="true" id="files-file1" ondragstart="FilesCourse.drag(event)">📄 sabaq.docx</div>
+                <div class="file-item" draggable="true" id="files-file2" ondragstart="FilesCourse.drag(event)">🖼️ kanikul.jpg</div>
+                <div class="file-item" draggable="true" id="files-file3" ondragstart="FilesCourse.drag(event)">📑 esse.txt</div>
+                <div class="file-item" draggable="true" id="files-file4" ondragstart="FilesCourse.drag(event)">🎨 repiticiya.png</div>
+              </div>
+              <div class="sorting-area">
+                <div class="drop-zone" id="files-docs-zone" ondrop="FilesCourse.drop(event, 'doc')" ondragover="FilesCourse.allowDrop(event)">
+                  <h4>📁 Құжаттар</h4>
+                </div>
+                <div class="drop-zone" id="files-imgs-zone" ondrop="FilesCourse.drop(event, 'img')" ondragover="FilesCourse.allowDrop(event)">
+                  <h4>📁 Суреттер</h4>
+                </div>
+              </div>
+              <p id="files-sort-feedback" style="text-align: center; margin-top: 15px; color: var(--success);"></p>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('files', 1)">Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('files', 3)">Келесі →</button>
+            </div>
+          </div>
+
+          <div id="files-screen3" class="screen">
+            <h2>3-бет: Файлға баратын жол</h2>
+            <div class="content-box">
+              <p>Кез келген файлдың компьютерде нақты мекен-жайы болады. Оны <b>файлға баратын жол</b> деп атаймыз.</p>
+              <p>Мысалы:</p>
+              <div style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; color: #10b981; font-family: 'Courier New', Courier, monospace;">
+                C:\Оқушы\Информатика\Тапсырма.pdf
+              </div>
+              <p style="margin-top: 15px;">Бұл жерде <b>С:</b> — логикалық диск, ал қалғандары — бірінің ішіне бірі салынған қапшықтар.</p>
+            </div>
+            <div class="task-box">
+              <h3>⚡ Логикалық сұрақ</h3>
+              <p>Егер біз "Информатика" қапшығын жойсақ, оның ішіндегі "Тапсырма.pdf" файлына не болады?</p>
+              <div style="display: grid; gap: 10px;">
+                <button class="btn btn-outline" onclick="FilesCourse.checkAnswer2(true)">Ол да бірге жойылады</button>
+                <button class="btn btn-outline" onclick="FilesCourse.checkAnswer2(false)">Ол жұмыс үстеліне көшіріледі</button>
+              </div>
+              <p id="files-feedback2" style="margin-top: 15px; font-weight: bold;"></p>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('files', 2)">Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('files', 4)">Келесі →</button>
+            </div>
+          </div>
+
+          <div id="files-screen4" class="screen">
+            <h2>4-бет: Файлдарды күту ережелері</h2>
+            <div class="content-box">
+              <p>Файлдарды дұрыс сақтау — ақпаратты жоғалтпаудың кепілі. Эксперт кеңестері:</p>
+              <ul>
+                <li><b>Резервтік көшірме:</b> Маңызды файлдарды флешкаға немесе бұлттық жадыға (Google Drive) сақта.</li>
+                <li><b>Антивирус:</b> Бөтен файлдарды ашқанда сақ бол.</li>
+                <li><b>Тәртіп:</b> "111", "Қалай болса солай" деген аттарды қолданба.</li>
+              </ul>
+              <div class="task-box" style="border-left-color: var(--folder);">
+                <p>⚠️ <b>Есте сақта:</b> Жүйелік файлдарды (Windows қапшығындағы) ешқашан жойма және атын өзгертпе! Бұл компьютердің бұзылуына әкеледі.</p>
+              </div>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('files', 3)">Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('files', 5)">Қорытындыға →</button>
+            </div>
+          </div>
+
+          <div id="files-screen5" class="screen">
+            <h2>5-бет: Қорытынды бағалау</h2>
+            <div class="content-box" style="text-align: center;">
+              <div style="font-size: 4rem;">🏆</div>
+              <h3>Құттықтаймыз!</h3>
+              <p>Сен файлдық әлемнің шебері атануға алғашқы қадам жасадың.</p>
+              <div class="task-box" style="text-align: left;">
+                <h4>🏠 Үй тапсырмасы (Project):</h4>
+                <p>Компьютеріңнің "Құжаттар" бөлімінде өз атыңмен қапшық құр. Оның ішіне әр пәнге арналған ішкі қапшықтар жасап, файлдарыңды реттеп шық.</p>
+              </div>
+            </div>
+            <button class="btn" onclick="Platform.showScreen('files', 0)">Басты бетке оралу</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================
+           COURSE 3: OS
+           ================================================ -->
+      <section class="course course-os" id="course-os" aria-label="Операциялық жүйе">
+        <div class="course-stage">
+
+          <div id="os-screen0" class="screen active">
+            <div class="hero-section">
+              <h1 class="hero-title">Операциялық жүйе</h1>
+              <p style="font-size: 1.4rem; color: var(--muted);">Компьютердің "миы" мен "жүрегі" қалай жұмыс істейді?</p>
+              <div class="content-box" style="text-align: left;">
+                <h3>Бұл курста біз зерттейміз:</h3>
+                <ul style="list-style-type: '⚡ '; padding-left: 20px;">
+                  <li>ОЖ-ның негізгі қызметтері мен міндеттері</li>
+                  <li>Процестер мен жадты басқару механизмі</li>
+                  <li>Интерфейс түрлері: Мәтіндік vs Графикалық</li>
+                  <li>Танымал ОЖ: Windows, Linux, macOS, Android</li>
+                </ul>
+              </div>
+              <button class="btn" onclick="Platform.showScreen('os', 1)">Курсты бастау</button>
+            </div>
+          </div>
+
+          <div id="os-screen1" class="screen">
+            <h2>1-бет: Операциялық жүйе деген не?</h2>
+            <div class="content-box">
+              <p><b>Операциялық жүйе (ОЖ)</b> — бұл компьютердің барлық аппараттық құралдарын басқаратын және пайдаланушы мен компьютер арасындағы интерфейсті қамтамасыз ететін программалар жиынтығы.</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                <div class="concept-card">
+                  <h4>🛠️ Ресурстарды басқару</h4>
+                  <p>Процессор уақытын, жадты және құрылғыларды бөледі.</p>
+                </div>
+                <div class="concept-card">
+                  <h4>📂 Файлдық жүйе</h4>
+                  <p>Деректерді сақтау мен іздеуді ұйымдастырады.</p>
+                </div>
+                <div class="concept-card">
+                  <h4>👤 Пайдаланушы интерфейсі</h4>
+                  <p>Адамға компьютермен сөйлесуге мүмкіндік береді.</p>
+                </div>
+              </div>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('os', 0)">← Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('os', 2)">Келесі →</button>
+            </div>
+          </div>
+
+          <div id="os-screen2" class="screen">
+            <h2>2-бет: ОЖ Құрылымы (Интерактив)</h2>
+            <div class="content-box">
+              <p>Компьютер «қабаттардан» тұрады. Төмендегі элементтерді дұрыс ретімен орналастыр (төменнен жоғарыға):</p>
+            </div>
+
+            <div class="sim-area" id="os-os-layers-sim">
+              <div id="os-layer-pool" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+                <div class="os-layer" style="background: var(--success); color: #000;" draggable="true" id="os-layer-app">Қолданбалы программалар (Chrome, Games)</div>
+                <div class="os-layer" style="background: var(--accent); color: #000;" draggable="true" id="os-layer-os">Операциялық жүйе</div>
+                <div class="os-layer" style="background: var(--muted); color: #fff;" draggable="true" id="os-layer-hw">Аппараттық құралдар (Hardware)</div>
+              </div>
+              <div id="os-target-stack" style="border: 2px dashed var(--muted); padding: 10px; min-height: 150px; display: flex; flex-direction: column-reverse;">
+                <p id="os-layer-msg" style="text-align: center; color: var(--muted);">Осында сүйреңіз (Hardware-ден бастап)</p>
+              </div>
+            </div>
+            <p id="os-layers-feedback" style="text-align: center; font-weight: bold; margin-top: 10px;"></p>
+
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('os', 1)">← Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('os', 3)">3-бетке →</button>
+            </div>
+          </div>
+
+          <div id="os-screen3" class="screen">
+            <h2>3-бет: Процестерді басқару</h2>
+            <div class="content-box">
+              <p>Қазіргі ОЖ <b>көпміндетті (Multitasking)</b>. Процессор бір уақытта бірнеше программаны орындайтындай көрінгенімен, ол олардың арасында өте жылдам ауысып тұрады.</p>
+              <div class="task-box">
+                <h4>🎮 Мини-симулятор: CPU Scheduler</h4>
+                <p>Бастау түймесін басып, ОЖ процессор уақытын қалай бөлетінін бақылаңыз:</p>
+                <div class="process-bar"><div id="os-p1" class="process-fill"></div><small style="position: absolute; left: 10px; top: 10px;">Браузер (Процесс 1)</small></div>
+                <div class="process-bar"><div id="os-p2" class="process-fill"></div><small style="position: absolute; left: 10px; top: 10px;">Музыка (Процесс 2)</small></div>
+                <button class="btn" style="padding: 8px 20px; font-size: 0.9rem;" onclick="OSCourse.CPUSim.start()">Симуляцияны бастау</button>
+              </div>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('os', 2)">← Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('os', 4)">4-бетке →</button>
+            </div>
+          </div>
+
+          <div id="os-screen4" class="screen">
+            <h2>4-бет: Пайдаланушы интерфейсі</h2>
+            <div class="content-box">
+              <p>Интерфейс — адам мен компьютердің «тілдесу» тәсілі. Негізгі екі түрі бар:</p>
+              <table>
+                <tr>
+                  <th>CLI (Command Line Interface)</th>
+                  <th>GUI (Graphical User Interface)</th>
+                </tr>
+                <tr>
+                  <td>Мәтіндік командалар арқылы басқару. Мысалы: <code>dir</code>, <code>cd</code>.</td>
+                  <td>Терезелер, белгішелер (icons) және тышқан арқылы басқару.</td>
+                </tr>
+                <tr>
+                  <td>Кәсіби мамандар мен серверлер үшін.</td>
+                  <td>Қарапайым пайдаланушылар үшін.</td>
+                </tr>
+              </table>
+            </div>
+            <div class="concept-card">
+              <h4>💡 Біле жүр:</h4>
+              <p>Ең алғашқы графикалық интерфейсті Xerox компаниясы ойлап тапты, бірақ оны танымал еткен Apple мен Microsoft болды.</p>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('os', 3)">← Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('os', 5)">Қорытынды →</button>
+            </div>
+          </div>
+
+          <div id="os-screen5" class="screen">
+            <h2>5-бет: Қорытынды тест</h2>
+            <div class="content-box" id="os-quiz-area">
+              <p><b>Сұрақ:</b> ОЖ-ның «ядросы» (Kernel) не үшін жауапты?</p>
+              <div style="display: grid; gap: 10px; margin-top: 15px;">
+                <button class="btn btn-outline" onclick="OSCourse.checkFinal(false)">Әдемі тұсқағаздар үшін</button>
+                <button class="btn btn-outline" onclick="OSCourse.checkFinal(true)">Аппараттық құралдар мен бағдарламалардың байланысы үшін</button>
+                <button class="btn btn-outline" onclick="OSCourse.checkFinal(false)">Интернет жылдамдығы үшін</button>
+              </div>
+              <p id="os-quiz-feedback" style="margin-top: 20px; font-weight: bold; text-align: center;"></p>
+            </div>
+            <div class="task-box">
+              <h4>🚀 Жоба:</h4>
+              <p>Өзіңіздің идеалды Операциялық жүйеңіздің интерфейсін қағазға сызыңыз. Онда қандай ерекше функциялар болар еді? (Мысалы: дауыспен толық басқару, нейроинтерфейс).</p>
+            </div>
+            <button class="btn" style="margin-top: 20px;" onclick="Platform.showScreen('os', 0)">Басты бетке оралу</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================
+           COURSE 4: SOFTWARE WORLD
+           ================================================ -->
+      <section class="course course-software" id="course-software" aria-label="Software World">
+        <div class="course-stage">
+
+          <div id="software-screen0" class="screen active">
+            <div style="text-align: center; margin-top: 10vh;">
+              <h1 class="hero-title">Software World</h1>
+              <p style="font-size: 1.4rem; color: var(--text-dim);">Программалық Қамтамасыз Ету (ПҚ) архитектурасы</p>
+              <div class="glass-card" style="text-align: left;">
+                <h3 style="color: var(--primary);">🚀 Курс бағдарламасы:</h3>
+                <ul style="font-size: 1.1rem; line-height: 2;">
+                  <li><b>Жүйелік ПҚ:</b> Компьютердің іргетасы (ОЖ, Драйверлер)</li>
+                  <li><b>Қолданбалы ПҚ:</b> Пайдаланушының құралдары (Office, Дизайн, Ойындар)</li>
+                  <li><b>Аспаптық ПҚ:</b> Программалау тілдері мен орталары</li>
+                  <li><b>Интерактивті Зертхана:</b> ПҚ түрлерін сұрыптау симуляторы</li>
+                </ul>
+              </div>
+              <button class="btn" onclick="Platform.showScreen('software', 1)">Экспедицияны бастау</button>
+            </div>
+          </div>
+
+          <div id="software-screen1" class="screen">
+            <h2 style="font-size: 2.5rem;">01. Жүйелік ПҚ</h2>
+            <div class="glass-card">
+              <p style="font-size: 1.2rem;"><b>Жүйелік ПҚ (System Software)</b> — компьютердің аппараттық құралдарының жұмысын басқаратын және қолданбалы программалар үшін орта дайындайтын негізгі деңгей.</p>
+              <div class="software-grid">
+                <div class="sw-card">
+                  <h4 style="color: var(--primary);">📀 Операциялық жүйелер</h4>
+                  <p>Барлық ресурстарды басқаратын негізгі жүйе (Windows, Linux, macOS, Android).</p>
+                </div>
+                <div class="sw-card">
+                  <h4 style="color: var(--primary);">🔌 Драйверлер</h4>
+                  <p>Аппараттық құрылғыларды (принтер, видеокарта) ОЖ-ға таныстыратын программалар.</p>
+                </div>
+                <div class="sw-card">
+                  <h4 style="color: var(--primary);">🛠️ Утилиталар</h4>
+                  <p>Жүйені баптауға және сервистік қызмет көрсетуге арналған (Антивирустар, Архиваторлар).</p>
+                </div>
+              </div>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('software', 0)">Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('software', 2)">Келесі →</button>
+            </div>
+          </div>
+
+          <div id="software-screen2" class="screen">
+            <h2 style="font-size: 2.5rem;">02. Қолданбалы ПҚ</h2>
+            <div class="glass-card">
+              <p style="font-size: 1.2rem;">Бұл пайдаланушының нақты бір жұмысын (мәтін жазу, сурет салу, есептеу) орындауға арналған программалар жиынтығы.</p>
+              <table>
+                <tr><th>Санат</th><th>Программалар</th></tr>
+                <tr><td>Мәтіндік редакторлар</td><td>Word, Notepad++, Google Docs</td></tr>
+                <tr><td>Кестелік процессорлар</td><td>Excel, Google Sheets</td></tr>
+                <tr><td>Дизайн және Графика</td><td>Photoshop, Figma, Blender</td></tr>
+                <tr><td>Коммуникация</td><td>Telegram, Zoom, Outlook</td></tr>
+              </table>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('software', 1)">Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('software', 3)">Келесі →</button>
+            </div>
+          </div>
+
+          <div id="software-screen3" class="screen">
+            <h2 style="font-size: 2.5rem;">🎮 Зертхана: ПҚ Сұрыптаушы</h2>
+            <div class="glass-card">
+              <p>Программаларды тиісті санаттарға сұрыптаңыз:</p>
+              <div id="software-pool" style="min-height: 80px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 15px; margin-bottom: 20px;">
+                <div class="draggable" draggable="true" id="software-sw-linux">Linux OS</div>
+                <div class="draggable" draggable="true" id="software-sw-word">MS Word</div>
+                <div class="draggable" draggable="true" id="software-sw-driver">Driver NVIDIA</div>
+                <div class="draggable" draggable="true" id="software-sw-photoshop">Photoshop</div>
+                <div class="draggable" draggable="true" id="software-sw-avast">Avast Antivirus</div>
+                <div class="draggable" draggable="true" id="software-sw-excel">Excel</div>
+              </div>
+              <div class="software-grid">
+                <div class="drop-zone" ondragover="SoftwareCourse.allowDrop(event)" ondrop="SoftwareCourse.handleDrop(event, 'sys')">
+                  <h4 style="text-align: center; color: var(--primary);">Жүйелік ПҚ</h4>
+                </div>
+                <div class="drop-zone" ondragover="SoftwareCourse.allowDrop(event)" ondrop="SoftwareCourse.handleDrop(event, 'app')">
+                  <h4 style="text-align: center; color: var(--secondary);">Қолданбалы ПҚ</h4>
+                </div>
+              </div>
+              <p id="software-game-feedback" style="text-align: center; font-weight: bold; font-size: 1.2rem; margin-top: 15px;"></p>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('software', 2)">Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('software', 4)">Келесі →</button>
+            </div>
+          </div>
+
+          <div id="software-screen4" class="screen">
+            <h2 style="font-size: 2.5rem;">03. Аспаптық ПҚ</h2>
+            <div class="glass-card">
+              <p style="font-size: 1.2rem;">Бұл — жаңа программаларды құруға арналған құралдар. Біз (программистер) осы деңгейде жұмыс істейміз.</p>
+              <div class="software-grid">
+                <div class="sw-card">
+                  <h4>📝 Тілдер</h4>
+                  <p>Python, C++, Java, JavaScript.</p>
+                </div>
+                <div class="sw-card">
+                  <h4>📦 IDE</h4>
+                  <p>Visual Studio Code, PyCharm, IntelliJ IDEA.</p>
+                </div>
+              </div>
+              <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border-left: 4px solid var(--primary); margin-top: 20px;">
+                <b>Эксперт кеңесі:</b> Қазіргі таңда ПҚ әзірлеуде бұлттық технологиялар (Cloud Computing) мен жасанды интеллект (AI) интеграциясы трендте.
+              </div>
+            </div>
+            <div class="nav-btns">
+              <button class="btn btn-outline" onclick="Platform.showScreen('software', 3)">Артқа</button>
+              <button class="btn" onclick="Platform.showScreen('software', 5)">Қорытынды →</button>
+            </div>
+          </div>
+
+          <div id="software-screen5" class="screen">
+            <h2 style="font-size: 2.5rem; text-align: center;">✅ Қорытынды</h2>
+            <div class="glass-card" style="text-align: center;">
+              <div style="font-size: 5rem; margin-bottom: 20px;">🚀</div>
+              <h3>Курс сәтті аяқталды!</h3>
+              <p style="font-size: 1.1rem; color: var(--text-dim);">Сен программалық қамтамасыз етудің иерархиясын, оның түрлері мен қызметтерін толық меңгердің.</p>
+              <div class="glass-card" style="background: rgba(16, 185, 129, 0.1); border-color: var(--success); text-align: left;">
+                <h4 style="color: var(--success);">🎯 Практикалық тапсырма:</h4>
+                <p>Өз компьютеріңде орнатылған программаларды тізіп шығып, оларды 3 топқа жіктеңіз. Қай топта программа саны ең көп? Неге?</p>
+              </div>
+            </div>
+            <button class="btn" onclick="Platform.showScreen('software', 0)">Басты бетке оралу</button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================
+       PLATFORM ROUTER
+       ===================================================== */
+    const Platform = {
+      current: 'home',
+
+      openHome() {
+        this.current = 'home';
+        document.getElementById('platform-home')?.classList.add('active');
+        document.querySelectorAll('.course').forEach(c => c.classList.remove('active'));
+        this._setNavActive('home');
+        window.scrollTo(0, 0);
+      },
+
+      openCourse(key) {
+        this.current = key;
+        document.getElementById('platform-home')?.classList.remove('active');
+        document.querySelectorAll('.course').forEach(c => c.classList.remove('active'));
+
+        const map = {
+          senses: 'course-senses',
+          files: 'course-files',
+          os: 'course-os',
+          software: 'course-software'
+        };
+
+        const el = document.getElementById(map[key]);
+        if (el) el.classList.add('active');
+
+        this._setNavActive(key);
+        window.scrollTo(0, 0);
+
+        if (key === 'senses') SensesCourse.init();
+        if (key === 'files') FilesCourse.init();
+        if (key === 'os') OSCourse.init();
+        if (key === 'software') SoftwareCourse.init();
+      },
+
+      showScreen(courseKey, index) {
+        const prefix = {
+          senses: 'senses-screen',
+          files: 'files-screen',
+          os: 'os-screen',
+          software: 'software-screen'
+        }[courseKey];
+
+        if (!prefix) return;
+
+        this.openCourse(courseKey);
+
+        const courseEl = {
+          senses: document.getElementById('course-senses'),
+          files: document.getElementById('course-files'),
+          os: document.getElementById('course-os'),
+          software: document.getElementById('course-software')
+        }[courseKey];
+
+        if (!courseEl) return;
+
+        courseEl.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById(prefix + index);
+        if (target) target.classList.add('active');
+
+        window.scrollTo(0, 0);
+      },
+
+      _setNavActive(key) {
+        const ids = ['home', 'senses', 'files', 'os', 'software'];
+        ids.forEach(k => {
+          const el = document.getElementById('nav-' + k);
+          if (!el) return;
+          el.classList.toggle('active', k === key);
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      Platform.openHome();
+    });
+
+    /* =====================================================
+       COURSE 1: SENSES
+       ===================================================== */
+    const SensesCourse = {
+      inited: false,
+
+      init() {
+        if (this.inited) return;
+        this.inited = true;
+        document.querySelectorAll('#course-senses .draggable').forEach(d => {
+          d.ondragstart = e => e.dataTransfer.setData("text", e.target.id);
+        });
+      },
+
+      allowDrop(e) { e.preventDefault(); },
+
+      handleDrop(e, expectedId) {
+        e.preventDefault();
+        const data = e.dataTransfer.getData("text");
+        const zone = e.currentTarget;
+        if (!data) return;
+
+        if (data === expectedId) {
+          zone.innerHTML = document.getElementById(data).innerText + " ✅";
+          zone.style.background = "var(--success)";
+          document.getElementById(data).style.display = "none";
+          document.getElementById('senses-dd-feedback').innerText = "✅ Дұрыс!";
+        } else {
+          document.getElementById('senses-dd-feedback').innerText = "❌ Қате. Қайта көр!";
+        }
+      },
+
+      LabGame: {
+        state: 'idle',
+        startTime: 0,
+        timer: null,
+
+        start() {
+          if (this.state !== 'idle') return;
+          const target = document.getElementById('senses-game-target');
+          const feedback = document.getElementById('senses-lab-feedback');
+          const instr = document.getElementById('senses-lab-instr');
+          const btn = document.getElementById('senses-lab-start-btn');
+
+          if (!target || !feedback || !instr || !btn) return;
+
+          this.state = 'waiting';
+          btn.style.display = 'none';
+          feedback.innerText = "";
+          instr.innerText = "Күтіңіз...";
+          target.style.display = 'block';
+          target.className = 'target-waiting';
+
+          const delay = Math.random() * 3000 + 1500;
+          this.timer = setTimeout(() => {
+            this.state = 'ready';
+            target.className = 'target-ready';
+            instr.innerText = "БАСЫҢЫЗ!";
+            this.startTime = performance.now();
+          }, delay);
+
+          target.onclick = () => this.hit();
+        },
+
+        hit() {
+          const target = document.getElementById('senses-game-target');
+          const feedback = document.getElementById('senses-lab-feedback');
+          const btn = document.getElementById('senses-lab-start-btn');
+
+          if (!target || !feedback || !btn) return;
+
+          if (this.state === 'waiting') {
+            clearTimeout(this.timer);
+            this.state = 'idle';
+            target.style.display = 'none';
+            feedback.innerText = "❌ Тым ерте! Қайта байқаңыз.";
+            btn.style.display = 'inline-block';
+          } else if (this.state === 'ready') {
+            const diff = Math.round(performance.now() - this.startTime);
+            this.state = 'idle';
+            target.style.display = 'none';
+            document.getElementById('senses-cur-res').innerText = String(diff);
+            feedback.innerText = diff < 300 ? "🚀 Өте жылдам!" : "✅ Жақсы!";
+            btn.style.display = 'inline-block';
+          }
+        }
+      }
+    };
+
+    /* =====================================================
+       COURSE 2: FILES
+       ===================================================== */
+    const FilesCourse = {
+      inited: false,
+      sortedCount: 0,
+
+      init() {
+        if (this.inited) return;
+        this.inited = true;
+        this.sortedCount = 0;
+
+        const fb1 = document.getElementById('files-feedback1');
+        const fb2 = document.getElementById('files-feedback2');
+        const sortFb = document.getElementById('files-sort-feedback');
+        if (fb1) fb1.textContent = '';
+        if (fb2) fb2.textContent = '';
+        if (sortFb) sortFb.textContent = '';
+
+        document.querySelectorAll('#course-files .file-item').forEach(el => {
+          el.style.display = 'inline-flex';
+        });
+      },
+
+      checkAnswer(isCorrect, msg) {
+        const el = document.getElementById('files-feedback1');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.color = isCorrect ? 'var(--success)' : 'var(--error)';
+      },
+
+      checkAnswer2(isCorrect) {
+        const el = document.getElementById('files-feedback2');
+        if (!el) return;
+        el.textContent = isCorrect
+          ? "✅ Дұрыс! Қапшық жойылса, ішіндегі файлдар да бірге жойылады."
+          : "❌ Қате. Файл өздігінен басқа жерге көшірілмейді.";
+        el.style.color = isCorrect ? 'var(--success)' : 'var(--error)';
+      },
+
+      drag(ev) { ev.dataTransfer.setData("text", ev.target.id); },
+
+      allowDrop(ev) { ev.preventDefault(); },
+
+      drop(ev, type) {
+        ev.preventDefault();
+        const id = ev.dataTransfer.getData("text");
+        const el = document.getElementById(id);
+        const feedback = document.getElementById('files-sort-feedback');
+        if (!el) return;
+
+        const name = el.textContent.toLowerCase();
+        const isDoc = name.includes('.doc') || name.includes('.docx') || name.includes('.txt') || name.includes('.pdf');
+        const isImg = name.includes('.jpg') || name.includes('.jpeg') || name.includes('.png') || name.includes('.gif');
+        const ok = (type === 'doc' && isDoc) || (type === 'img' && isImg);
+
+        if (!ok) {
+          if (feedback) {
+            feedback.textContent = "❌ Қате қапшық. Тағы байқап көр!";
+            feedback.style.color = 'var(--error)';
+          }
+          return;
+        }
+
+        ev.currentTarget.appendChild(el);
+        el.style.cursor = 'default';
+
+        if (!el.dataset.sorted) {
+          el.dataset.sorted = "1";
+          this.sortedCount += 1;
+        }
+
+        if (feedback) {
+          if (this.sortedCount >= 4) {
+            feedback.textContent = "✅ Тамаша! Барлық файлдар дұрыс сұрыпталды.";
+          } else {
+            feedback.textContent = "✅ Дұрыс! Жалғастыр.";
+          }
+          feedback.style.color = 'var(--success)';
+        }
+      }
+    };
+
+    /* =====================================================
+       COURSE 3: OS
+       ===================================================== */
+    const OSCourse = {
+      inited: false,
+
+      init() {
+        if (this.inited) return;
+        this.inited = true;
+
+        const pool = document.getElementById('os-layer-pool');
+        const target = document.getElementById('os-target-stack');
+        const msg = document.getElementById('os-layer-msg');
+        const feedback = document.getElementById('os-layers-feedback');
+
+        if (!pool || !target) return;
+
+        pool.querySelectorAll('.os-layer').forEach(layer => {
+          layer.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text', layer.id);
+          });
+        });
+
+        target.addEventListener('dragover', e => e.preventDefault());
+        target.addEventListener('drop', e => {
+          e.preventDefault();
+          const id = e.dataTransfer.getData('text');
+          const el = document.getElementById(id);
+          if (!el) return;
+
+          const current = Array.from(target.querySelectorAll('.os-layer')).map(x => x.id);
+          const next = [...current, id];
+
+          const correctPrefix = ['os-layer-hw', 'os-layer-os', 'os-layer-app'].slice(0, next.length);
+          const ok = next.every((v, i) => v === correctPrefix[i]);
+
+          if (!ok) {
+            if (feedback) {
+              feedback.textContent = "❌ Реті қате. Hardware-ден баста!";
+              feedback.style.color = 'var(--error)';
+            }
+            return;
+          }
+
+          target.appendChild(el);
+          if (msg) msg.style.display = 'none';
+
+          if (feedback) {
+            if (next.length === 3) {
+              feedback.textContent = "✅ Дұрыс! Қабаттар толық жиналды.";
+            } else {
+              feedback.textContent = "✅ Дұрыс! Жалғастыр.";
+            }
+            feedback.style.color = 'var(--success)';
+          }
+        });
+      },
+
+      CPUSim: {
+        running: false,
+        start() {
+          if (this.running) return;
+          this.running = true;
+
+          const p1 = document.getElementById('os-p1');
+          const p2 = document.getElementById('os-p2');
+          if (!p1 || !p2) return;
+
+          let t = 0;
+          const loop = () => {
+            t += 1;
+            const v1 = (Math.sin(t / 10) + 1) / 2 * 100;
+            const v2 = 100 - v1;
+            p1.style.width = v1.toFixed(0) + '%';
+            p2.style.width = v2.toFixed(0) + '%';
+
+            if (t < 400) {
+              requestAnimationFrame(loop);
+            } else {
+              this.running = false;
+            }
+          };
+
+          requestAnimationFrame(loop);
+        }
+      },
+
+      checkFinal(isCorrect) {
+        const el = document.getElementById('os-quiz-feedback');
+        if (!el) return;
+        el.textContent = isCorrect
+          ? "✅ Дұрыс! Kernel — аппараттық құралдар мен бағдарламалардың байланысын басқарады."
+          : "❌ Қате. Kernel жүйенің негізгі басқарушы бөлігі.";
+        el.style.color = isCorrect ? 'var(--success)' : 'var(--error)';
+      }
+    };
+
+    /* =====================================================
+       COURSE 4: SOFTWARE WORLD
+       ===================================================== */
+    const SoftwareCourse = {
+      inited: false,
+
+      init() {
+        if (this.inited) return;
+        this.inited = true;
+
+        document.querySelectorAll('#course-software .draggable').forEach(d => {
+          d.addEventListener('dragstart', e => {
+            e.dataTransfer.setData("text", d.id);
+          });
+        });
+      },
+
+      allowDrop(e) { e.preventDefault(); },
+
+      handleDrop(e, bucket) {
+        e.preventDefault();
+        const id = e.dataTransfer.getData("text");
+        const el = document.getElementById(id);
+        const feedback = document.getElementById('software-game-feedback');
+        if (!el) return;
+
+        const sys = new Set(['software-sw-linux', 'software-sw-driver', 'software-sw-avast']);
+        const app = new Set(['software-sw-word', 'software-sw-photoshop', 'software-sw-excel']);
+
+        const ok = (bucket === 'sys' && sys.has(id)) || (bucket === 'app' && app.has(id));
+
+        if (!ok) {
+          if (feedback) {
+            feedback.textContent = "❌ Қате санат. Тағы байқап көр!";
+            feedback.style.color = 'var(--error)';
+          }
+          return;
+        }
+
+        e.currentTarget.appendChild(el);
+
+        const placed = document.querySelectorAll('#course-software .drop-zone .draggable').length;
+        if (feedback) {
+          if (placed >= 6) {
+            feedback.textContent = "✅ Тамаша! Барлығы дұрыс сұрыпталды.";
+            feedback.style.color = 'var(--success)';
+          } else {
+            feedback.textContent = "✅ Дұрыс!";
+            feedback.style.color = 'var(--success)';
+          }
+        }
+      }
+    };
+  </script>
+</body>
+</html>
